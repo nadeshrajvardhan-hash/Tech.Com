@@ -1,0 +1,8 @@
+{
+  "name": "Kestrel",
+  "description": "Interactive online learning platform for Python, SQL, AI, Data Science, and real-world coding projects with browser-based execution, career tracks, certifications, and an AI Tutor.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

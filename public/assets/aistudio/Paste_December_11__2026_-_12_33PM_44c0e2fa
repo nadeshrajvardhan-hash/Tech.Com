@@ -1,0 +1,1443 @@
+Yes. For your hackathon, we can use **DataCamp as the reference architecture** and build a complete, working online learning platform with similar features, page structure, navigation, and user experience.
+
+I analysed the public DataCamp website you shared:
+
+[Open DataCamp](https://www.datacamp.com/?utm_source=chatgpt.com)
+
+One important distinction: we'll recreate its functionality and overall learning experience, but use your own branding, original text, original course content, and a different visual theme. That will give you a professional, independently built hackathon project rather than an unauthorised copy.
+
+# **1. Website analysis: What we need to build**
+
+DataCamp is more than a course-listing website. It is an online learning ecosystem.
+
+Its main sections include:
+
+| Section            | Main functionality                                  |
+| ------------------ | --------------------------------------------------- |
+| Home               | Landing page, featured courses, learning categories |
+| Courses            | Browse, search and filter courses                   |
+| Course details     | Description, curriculum, skills, duration           |
+| Learning tracks    | Structured learning paths                           |
+| Skill tracks       | Focused skill-based learning                        |
+| Projects           | Practical, real-world projects                      |
+| Code-alongs        | Guided coding experiences                           |
+| Learning workspace | Interactive coding environment                      |
+| Certifications     | Assessments and certificates                        |
+| Pricing            | Subscription plans                                  |
+| Login / Signup     | User authentication                                 |
+| Dashboard          | Personal learning overview                          |
+| Profile            | Account and learning progress                       |
+| AI Tutor           | AI-powered learning assistance                      |
+
+The public homepage also features course categories, beginner/intermediate/advanced levels, AI learning, career tracks, business learning, and educational resources.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://www.datacamp.com\&sz=32)
+
+DataCamp
+
+
+
+**Our objective:** Build these interconnected features, not just separate pages that look attractive.
+
+# **2. Complete page architecture**
+
+I recommend building approximately 20 connected routes.
+
+**A. Public website**
+
+1. Home `/`
+2. All courses `/courses`
+3. Course category `/categories/[slug]`
+4. Course details `/courses/[slug]`
+5. Career tracks `/tracks/career`
+6. Skill tracks `/tracks/skills`
+7. Track details `/tracks/[slug]`
+8. Real-world projects `/projects`
+9. Project details `/projects/[slug]`
+10. Code-alongs `/code-alongs`
+11. Certifications `/certifications`
+12. Pricing `/pricing`
+
+**B. Authentication**
+
+1. Sign up `/signup`
+2. Login `/login`
+3. Forgot password `/forgot-password`
+4. Onboarding `/onboarding`
+
+**C. Logged-in learning platform**
+
+1. Dashboard `/dashboard`
+2. My learning `/my-learning`
+3. Interactive lesson `/learn/[courseId]/[lessonId]`
+4. Code workspace `/workspace/[id]`
+5. AI Tutor `/ai-tutor`
+6. Achievements `/achievements`
+7. Certificates `/my-certificates`
+8. Profile `/profile`
+9. Settings `/settings`
+
+**D. Administration**
+
+1. Admin dashboard `/admin`
+2. Manage courses `/admin/courses`
+3. Manage users `/admin/users`
+4. Manage lessons `/admin/lessons`
+5. Manage projects `/admin/projects`
+
+This structure covers the major publicly visible learning products and adds the necessary authenticated and administrative experiences for a functional hackathon application.
+
+# **3. Master prompt — copy and paste**
+
+Use this first in your AI coding platform (Cursor, Claude Code, Replit, or another coding agent).
+
+This is the main project instruction. It tells the coding agent to build the entire application rather than generating disconnected UI pages.
+
+# MASTER PROJECT PROMPT — FULL-SCALE INTERACTIVE LEARNING PLATFORM
+
+## PROJECT OBJECTIVE
+
+Build a complete, production-style online learning platform inspired by the functionality and information architecture of DataCamp ([https://www.datacamp.com/](https://www.datacamp.com/)).
+
+This is a hackathon project.
+
+The application must provide an end-to-end learning experience, including:
+
+- Public marketing website
+- Course discovery
+- Course details
+- Learning paths
+- Interactive coding lessons
+- Code execution workspace
+- Student dashboard
+- Progress tracking
+- AI learning assistant
+- Projects
+- Assessments
+- Certificates
+- User authentication
+- Admin dashboard
+
+IMPORTANT:\
+Do not copy DataCamp's brand identity, logos, proprietary text, illustrations, or exact design. Create an original brand and original content while using the reference website for functional and structural inspiration.
+
+## 1. TECHNOLOGY STACK
+
+Frontend:
+
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- shadcn/ui
+- Lucide icons
+- Recharts
+
+Backend:
+
+- Python
+- FastAPI
+- Pydantic v2
+- SQLAlchemy
+- JWT authentication
+
+Database:
+
+- PostgreSQL
+- Use SQLite for local development if PostgreSQL is unavailable.
+
+Additional technologies:
+
+- Monaco Editor for coding lessons
+- Pyodide for safe browser-based Python execution
+- SQL.js for browser-based SQL exercises
+- Recharts for progress analytics
+
+## 2. DESIGN SYSTEM
+
+Create a premium, modern EdTech platform.
+
+Requirements:
+
+- Professional typography
+- Responsive layouts
+- Consistent spacing
+- Reusable components
+- Clear visual hierarchy
+- Accessible forms
+- Smooth but subtle animations
+- Mobile-friendly navigation
+- Light and dark themes
+
+Create a centralized design system so that colors, typography, borders, shadows, spacing, and buttons can be changed globally later.
+
+Do not hardcode different styling in every page.
+
+## 3. GLOBAL NAVIGATION
+
+Create a responsive navigation bar.
+
+Include:
+
+- Brand logo
+- Courses dropdown
+- Career Tracks dropdown
+- Projects
+- Certifications
+- Resources
+- Pricing
+- Search
+- Login
+- Sign Up
+
+After login, show:
+
+- Dashboard
+- My Learning
+- Profile
+- Notifications
+- Account menu
+
+Navigation must work. Every item must lead to a real page.
+
+## 4. HOME PAGE
+
+Build a complete landing page with:
+
+1. Hero section
+2. Main headline and description
+3. Start Learning CTA
+4. Explore Courses CTA
+5. Featured courses
+6. Browse by category
+7. Beginner, Intermediate and Advanced sections
+8. AI learning section
+9. Career tracks section
+10. Skill tracks section
+11. Practical projects section
+12. Learning platform benefits
+13. Testimonials using original demo content
+14. Pricing preview
+15. FAQ
+16. Footer
+
+All course cards must link to their respective detail pages.
+
+## 5. COURSE CATALOG
+
+Create a complete course discovery system.
+
+Features:
+
+- Search by course title
+- Filter by category
+- Filter by difficulty
+- Filter by duration
+- Filter by technology
+- Sort by popularity
+- Sort by newest
+- Sort by duration
+- Grid/list display
+- Pagination
+- Empty search state
+- Loading state
+
+Create original demo courses for:\
+Python, SQL, JavaScript, Machine Learning, Artificial Intelligence, Data Science, Data Analysis, FastAPI, Cloud Computing and Excel.
+
+## 6. COURSE DETAILS
+
+Each course page must display:
+
+- Course title
+- Course description
+- Instructor
+- Difficulty
+- Estimated duration
+- Number of lessons
+- Learning outcomes
+- Prerequisites
+- Course curriculum
+- Chapter list
+- Lesson list
+- Skills covered
+- Related courses
+- Enroll button
+- Start Learning button
+
+Users must be able to enroll and start the course.
+
+## 7. INTERACTIVE LEARNING PLAYER
+
+This is one of the most important features.
+
+Build a complete lesson interface.
+
+Layout:
+
+- Left sidebar: course chapters and lessons
+- Center: lesson content
+- Right panel: coding editor or exercise instructions
+
+Features:
+
+- Lesson navigation
+- Previous and next lesson
+- Lesson completion
+- Video lesson placeholder
+- Text explanations
+- Code examples
+- Interactive exercises
+- Multiple-choice questions
+- Coding challenges
+- Run Code button
+- Submit Answer button
+- Reset Code button
+- Show Hint button
+- Output panel
+- Error feedback
+- Correct answer feedback
+
+When a user completes a lesson:
+
+- Save progress
+- Update course completion percentage
+- Unlock the next lesson when prerequisites are satisfied
+- Update dashboard statistics
+
+Use original educational content.
+
+## 8. CODE EXECUTION WORKSPACE
+
+Build a browser-based coding environment.
+
+Features:
+
+- Monaco code editor
+- Language selector
+- Code editor with syntax highlighting
+- Run button
+- Reset button
+- Output console
+- Exercise instructions
+- Test cases
+- Success/error messages
+
+Use Pyodide for Python exercises and SQL.js for SQL exercises.
+
+Do not execute arbitrary user code directly on the backend. Use a sandboxed execution approach with suitable restrictions.
+
+## 9. CAREER AND SKILL TRACKS
+
+Create two separate pages.
+
+Career tracks:
+
+- Data Analyst
+- Data Scientist
+- Python Developer
+- AI Engineer
+- Data Engineer
+
+Skill tracks:
+
+- Python Fundamentals
+- SQL Fundamentals
+- Machine Learning
+- Data Visualization
+- AI Fundamentals
+
+Each track must contain:
+
+- Track description
+- Skills covered
+- Ordered courses
+- Estimated learning duration
+- Completion progress
+- Enroll button
+- Start Track button
+
+## 10. PROJECTS
+
+Build a project library.
+
+Features:
+
+- Project search
+- Category filters
+- Difficulty filters
+- Project cards
+- Project details
+- Dataset description
+- Project instructions
+- Workspace integration
+- Submission interface
+- Completion status
+
+Use original sample datasets.
+
+## 11. DASHBOARD
+
+Build a personalized student dashboard.
+
+Include:
+
+- Welcome message
+- Overall learning progress
+- Courses in progress
+- Completed courses
+- Learning streak
+- Weekly learning activity
+- Total learning time
+- Recommended courses
+- Current learning paths
+- Recent achievements
+- Continue Learning button
+
+Use Recharts for visual analytics.
+
+All statistics must come from actual user progress records, not hardcoded numbers.
+
+## 12. AI TUTOR
+
+Build an AI-powered educational assistant.
+
+Features:
+
+- Chat interface
+- Ask questions about lessons
+- Explain code
+- Debug code
+- Give hints
+- Generate practice questions
+- Explain errors in simple language
+
+Create a FastAPI endpoint for AI interaction.
+
+Use an environment variable for the AI API key.
+
+If no API key is available, provide a clearly labelled demo mode with sample responses.
+
+## 13. CERTIFICATIONS
+
+Create:
+
+- Certification catalog
+- Certification detail pages
+- Eligibility requirements
+- Assessment interface
+- Question navigation
+- Answer submission
+- Result page
+- Certificate generation after passing
+
+Certificates must be generated only when the defined assessment requirements are satisfied.
+
+## 14. AUTHENTICATION
+
+Implement:
+
+- User registration
+- Login
+- Logout
+- Password hashing
+- JWT authentication
+- Protected routes
+- User roles
+- Password reset flow
+
+Support Student and Admin roles.
+
+## 15. PROFILE AND SETTINGS
+
+Profile:
+
+- Name
+- Profile image
+- Biography
+- Enrolled courses
+- Completed courses
+- Certificates
+- Achievements
+
+Settings:
+
+- Edit profile
+- Change password
+- Notification preferences
+- Theme preferences
+
+## 16. ADMIN PANEL
+
+Create an admin dashboard.
+
+Admin features:
+
+- Total users
+- Active students
+- Course count
+- Enrollment statistics
+- Create courses
+- Edit courses
+- Delete courses
+- Create lessons
+- Edit lessons
+- Upload course resources
+- Manage projects
+- Manage users
+- View learning analytics
+
+Protect all admin endpoints using role-based authorization.
+
+## 17. DATABASE DESIGN
+
+Create proper database models for:
+
+- Users
+- Courses
+- Categories
+- Chapters
+- Lessons
+- Enrollments
+- LessonProgress
+- CourseProgress
+- CareerTracks
+- TrackCourses
+- Projects
+- ProjectSubmissions
+- Assessments
+- Questions
+- UserAnswers
+- Certificates
+- Achievements
+- Notifications
+
+Use proper foreign keys and relationships.
+
+## 18. API STRUCTURE
+
+Create REST API endpoints for:
+
+Authentication:
+
+- POST /api/auth/register
+- POST /api/auth/login
+- GET /api/auth/me
+
+Courses:
+
+- GET /api/courses
+- GET /api/courses/{id}
+- POST /api/courses/{id}/enroll
+
+Lessons:
+
+- GET /api/lessons/{id}
+- POST /api/lessons/{id}/complete
+
+Progress:
+
+- GET /api/progress
+- GET /api/progress/dashboard
+
+Tracks:
+
+- GET /api/tracks
+- GET /api/tracks/{id}
+
+Projects:
+
+- GET /api/projects
+- GET /api/projects/{id}
+- POST /api/projects/{id}/submit
+
+AI:
+
+- POST /api/ai/chat
+
+Certificates:
+
+- GET /api/certificates
+- GET /api/certificates/{id}
+
+Admin:
+
+- CRUD endpoints for users, courses, lessons and projects.
+
+Use Pydantic validation and consistent error responses.
+
+## 19. FUNCTIONALITY REQUIREMENTS
+
+Do not create static mockup pages.
+
+Every button must work.
+
+Every navigation link must work.
+
+Every search field must work.
+
+Every filter must work.
+
+Every form must validate.
+
+Every course card must open its details.
+
+Enrollment must update the database.
+
+Lesson completion must update progress.
+
+Dashboard statistics must update after learning activities.
+
+Authentication must persist across refreshes.
+
+Admin operations must update the database.
+
+Use realistic seed data for demonstration.
+
+## 20. RESPONSIVENESS
+
+Support:
+
+- Desktop
+- Laptop
+- Tablet
+- Mobile
+
+Create responsive navigation, cards, tables, dashboards and lesson interfaces.
+
+## 21. DEVELOPMENT WORKFLOW
+
+Build the project in phases.
+
+Phase 1: Project setup and design system.\
+Phase 2: Public pages and navigation.\
+Phase 3: Course catalog and course details.\
+Phase 4: Authentication and database.\
+Phase 5: Dashboard and progress tracking.\
+Phase 6: Interactive learning player.\
+Phase 7: Coding workspace.\
+Phase 8: Tracks and projects.\
+Phase 9: AI Tutor.\
+Phase 10: Certifications.\
+Phase 11: Admin dashboard.\
+Phase 12: Testing and deployment.
+
+Do not skip phases.
+
+After every phase:
+
+- Check that the application runs.
+- Fix errors.
+- Test navigation.
+- Test API connections.
+- Test responsive layouts.
+
+## FINAL EXPECTATION
+
+Deliver a fully connected, working EdTech application with original branding and content.
+
+Prioritize functional learning workflows over decorative UI.
+
+Do not leave buttons with empty click handlers.
+
+Do not replace important features with static placeholder screens.
+
+If an external service is unavailable, implement a clearly labelled demo mode.
+
+Start by creating the project architecture, database schema, shared design system and homepage. Then proceed phase by phase.
+
+# **4. Individual page prompts**
+
+The master prompt establishes the project. Now use these prompts one by one to make the AI coding tool implement each page properly.
+
+Don't paste all of them simultaneously. Finish one page, test it, and then move to the next.
+
+## **Prompt 1 — Homepage**
+
+Build the complete homepage for my EdTech learning platform.
+
+Reference: DataCamp homepage.
+
+Create a polished, professional learning platform homepage with the following sections:
+
+1. Sticky navigation bar with logo, Courses, Tracks, Projects, Certifications, Resources, Pricing, Search, Login and Sign Up.
+2. Hero section with a large headline, supporting text and two CTA buttons.
+3. Featured course cards with title, difficulty, duration, category and enrollment count.
+4. Browse learning categories.
+5. Popular beginner courses.
+6. AI and Machine Learning courses.
+7. Career learning paths.
+8. Skill learning paths.
+9. Real-world projects.
+10. Why learn with our platform section.
+11. Student testimonials with original sample content.
+12. Pricing preview.
+13. FAQ accordion.
+14. Complete footer.
+
+Functional requirements:
+
+- Search button opens a working search interface.
+- Navigation dropdowns work.
+- Course cards navigate to course detail pages.
+- CTA buttons navigate correctly.
+- Category cards navigate to filtered course listings.
+- Mobile menu works.
+- Add loading and hover states.
+- Use reusable React components.
+- Use original branding and content.
+
+Do not create a simple landing page. Build a complete multi-section commercial EdTech homepage.
+
+## **Prompt 2 — Course catalog**
+
+Build the complete Courses Catalog page.
+
+Reference: DataCamp All Courses page.
+
+URL: /courses
+
+Design a professional course discovery experience.
+
+Include:
+
+- Page heading and description.
+- Search bar.
+- Left sidebar filter panel.
+- Main course grid.
+- Category filters.
+- Difficulty filters: Beginner, Intermediate, Advanced.
+- Technology filters: Python, SQL, JavaScript, AI, Machine Learning, Data Science.
+- Duration filters.
+- Sorting dropdown.
+- Course count.
+- Grid/list toggle.
+- Pagination.
+
+Each course card must contain:
+
+- Course thumbnail or illustration.
+- Course title.
+- Short description.
+- Difficulty level.
+- Duration.
+- Instructor.
+- Number of lessons.
+- Enrollment information.
+- View Course button.
+
+Functionality:
+
+- Search updates course results.
+- Filters can be combined.
+- Reset filters works.
+- Sorting works.
+- Pagination works.
+- Clicking a course opens its detail page.
+- Filters should be reflected in URL query parameters.
+- Use backend course data.
+
+Make the page responsive and provide loading, empty and error states.
+
+## **Prompt 3 — Course details**
+
+Build a complete dynamic Course Details page.
+
+URL: /courses/[slug]
+
+Create a professional course information page.
+
+Sections:
+
+1. Breadcrumb navigation.
+2. Course title.
+3. Course description.
+4. Difficulty badge.
+5. Course duration.
+6. Instructor information.
+7. Number of lessons.
+8. Student enrollment count.
+9. Enroll Now button.
+10. Start Learning button for enrolled students.
+11. Skills you will learn.
+12. Prerequisites.
+13. Detailed curriculum.
+14. Expandable chapter and lesson lists.
+15. Course preview.
+16. Instructor profile.
+17. Related courses.
+18. Frequently asked questions.
+
+Functional behavior:
+
+- Enroll Now creates a database enrollment.
+- Non-authenticated users are redirected to signup/login.
+- Enrolled users see Continue Learning.
+- Clicking a lesson opens the learning player.
+- Display course completion progress.
+- Lock lessons when prerequisites are not completed.
+- Retrieve content dynamically using the course slug.
+
+Do not use static content for every course. Use reusable dynamic templates.
+
+## **Prompt 4 — Career tracks**
+
+Build the Career Tracks page.
+
+URL: /tracks/career
+
+Inspired by the career learning path structure of DataCamp.
+
+Create a professional career-oriented learning catalog.
+
+Include:
+
+- Hero section explaining career tracks.
+- Career category navigation.
+- Search.
+- Filters by skill and difficulty.
+- Career track cards.
+
+Create demo career paths:
+
+- Data Analyst
+- Data Scientist
+- AI Engineer
+- Data Engineer
+- Python Developer
+- Machine Learning Engineer
+
+Each card should show:
+
+- Track title.
+- Description.
+- Estimated duration.
+- Number of courses.
+- Skills covered.
+- Difficulty.
+- Enrollment count.
+- View Track button.
+
+Track details page must display:
+
+- Learning roadmap.
+- Ordered courses.
+- Course prerequisites.
+- Estimated completion time.
+- Progress bar.
+- Enroll button.
+- Continue Learning button.
+
+Make all cards and interactions functional.
+
+## **Prompt 5 — Skill tracks**
+
+Build the Skill Tracks page.
+
+URL: /tracks/skills
+
+Create a skill-based learning discovery page.
+
+Include:
+
+- Hero section.
+- Popular skills.
+- Search.
+- Technology filters.
+- Beginner/intermediate/advanced filters.
+- Skill track cards.
+- Recommended tracks.
+
+Demo tracks:
+
+- Python Fundamentals
+- SQL Fundamentals
+- AI Fundamentals
+- Data Visualization
+- Machine Learning
+- Statistics
+- Cloud Fundamentals
+- Git and GitHub
+
+Each track should contain an ordered learning curriculum.
+
+Allow users to enroll, see progress and continue learning.
+
+Connect the page with the course catalog, authentication and student dashboard.
+
+## **Prompt 6 — Interactive learning player**
+
+Most important functionality
+
+Build a complete interactive learning player.
+
+URL: /learn/[courseId]/[lessonId]
+
+Use the functional learning experience of DataCamp as inspiration.
+
+Layout:
+
+- Left sidebar showing course chapters and lessons.
+- Center panel showing lesson explanations.
+- Right or lower panel showing interactive coding exercises.
+- Top navigation with course name and progress.
+
+Features:
+
+1. Course curriculum sidebar.
+2. Current lesson highlighting.
+3. Lesson descriptions.
+4. Rich text content.
+5. Code examples.
+6. Interactive coding exercises.
+7. Monaco code editor.
+8. Run Code button.
+9. Submit Answer button.
+10. Reset Code button.
+11. Show Hint button.
+12. Output console.
+13. Test case results.
+14. Correct/incorrect feedback.
+15. Previous Lesson and Next Lesson buttons.
+16. Lesson completion indicator.
+17. Course completion progress bar.
+
+Python exercises must run using Pyodide in a browser sandbox.
+
+SQL exercises must use SQL.js.
+
+When a student submits an answer:
+
+- Evaluate the exercise.
+- Display test results.
+- Give useful error feedback.
+- Save successful completion to the backend.
+- Update progress.
+- Unlock the next lesson when eligible.
+
+Create a fully working lesson with at least three sample exercises.
+
+Never make the editor a decorative static component.
+
+## **Prompt 7 — Student dashboard**
+
+Build a personalized student dashboard.
+
+URL: /dashboard
+
+Create a modern learning analytics dashboard.
+
+Include:
+
+- Personalized welcome message.
+- Profile avatar.
+- Overall learning progress.
+- Courses in progress.
+- Completed courses.
+- Total learning time.
+- Current learning streak.
+- Weekly activity chart.
+- Learning goals.
+- Recommended courses.
+- Current career tracks.
+- Recent achievements.
+- Recently accessed lessons.
+- Certificates earned.
+
+Add Continue Learning buttons to all active courses.
+
+Use Recharts for charts.
+
+All information must be retrieved from the logged-in user's actual database records.
+
+Update the dashboard automatically when the student completes a lesson, enrolls in a course or earns an achievement.
+
+Include responsive cards, loading skeletons and empty states.
+
+## **Prompt 8 — AI Tutor**
+
+Build an AI Tutor page.
+
+URL: /ai-tutor
+
+Create a modern educational AI assistant.
+
+Interface:
+
+- Chat history sidebar.
+- Main conversation area.
+- Message input.
+- Send button.
+- Suggested questions.
+- Code snippet support.
+- Copy response button.
+- New conversation button.
+
+AI capabilities:
+
+- Explain programming concepts.
+- Explain code line by line.
+- Help debug errors.
+- Generate practice exercises.
+- Provide learning hints.
+- Explain SQL queries.
+- Help with Python and FastAPI.
+- Adapt explanations to beginner/intermediate levels.
+
+Connect to a FastAPI backend endpoint.
+
+Use an environment variable for the AI API key.
+
+If the API key is unavailable, provide clearly labelled demo responses.
+
+Include loading indicators, error handling and conversation persistence.
+
+## **Prompt 9 — Projects**
+
+Build a complete real-world Projects page.
+
+URL: /projects
+
+Create a project discovery platform for practical learning.
+
+Include:
+
+- Project search.
+- Category filters.
+- Difficulty filters.
+- Project cards.
+- Featured projects.
+- Recommended projects.
+
+Create original demo projects:
+
+- Netflix Data Analysis
+- Sales Performance Dashboard
+- Customer Churn Analysis
+- Exploratory Data Analysis
+- SQL Business Analytics
+- Machine Learning Prediction
+
+Each project card contains:
+
+- Title.
+- Description.
+- Thumbnail.
+- Difficulty.
+- Estimated duration.
+- Technology.
+- Start Project button.
+
+Project detail page:
+
+- Project overview.
+- Learning objectives.
+- Dataset description.
+- Project instructions.
+- Step-by-step tasks.
+- Integrated workspace.
+- Submission button.
+- Completion status.
+
+Save project submissions and progress in the database.
+
+## **Prompt 10 — Pricing**
+
+Build a professional pricing page.
+
+URL: /pricing
+
+Use DataCamp's pricing page as functional inspiration, but create original subscription plans.
+
+Include:
+
+- Pricing hero.
+- Monthly/yearly toggle.
+- Free plan.
+- Individual premium plan.
+- Student plan.
+- Team plan.
+- Feature comparison table.
+- Frequently asked questions.
+- CTA buttons.
+
+Every pricing plan should clearly show its features and restrictions.
+
+The billing toggle must update displayed prices.
+
+Create a demo checkout flow for the hackathon. Do not charge real users or collect real payment details.
+
+Make the pricing page responsive and fully functional.
+
+## **Prompt 11 — Certification**
+
+Build a complete Certification section.
+
+URLs:
+
+- /certifications
+- /certifications/[slug]
+- /my-certificates
+
+Features:
+
+- Certification catalog.
+- Certification categories.
+- Certification details.
+- Skills measured.
+- Eligibility requirements.
+- Assessment instructions.
+- Multiple-choice questions.
+- Assessment timer.
+- Question navigation.
+- Submit assessment.
+- Results page.
+- Pass/fail status.
+- Certificate generation.
+
+Create original demo certifications:
+
+- Python Developer
+- Data Analyst
+- SQL Fundamentals
+- AI Fundamentals
+- Machine Learning Fundamentals.
+
+Save assessment attempts and scores.
+
+Only award certificates when the configured passing requirements are satisfied.
+
+Certificates should have a unique verification ID and a shareable verification page.
+
+## **Prompt 12 — Authentication and onboarding**
+
+Build a complete authentication system.
+
+Pages:
+
+- /signup
+- /login
+- /forgot-password
+- /onboarding
+
+Features:
+
+- Registration with name, email and password.
+- Login.
+- Password validation.
+- Secure password hashing.
+- JWT authentication.
+- Logout.
+- Protected pages.
+- User roles.
+- Persistent sessions.
+- Form validation.
+- Error messages.
+
+Onboarding:
+
+1. Ask what the user wants to learn.
+2. Ask about their current skill level.
+3. Ask about their learning goals.
+4. Recommend relevant courses.
+5. Save preferences.
+6. Redirect to dashboard.
+
+Integrate everything with FastAPI and PostgreSQL.
+
+Never store passwords in plain text.
+
+## **Prompt 13 — Admin dashboard**
+
+Build a complete admin management dashboard.
+
+URL: /admin
+
+Create an admin-only application.
+
+Dashboard:
+
+- Total students.
+- Active users.
+- Total courses.
+- Total enrollments.
+- Course completion statistics.
+- Learning activity charts.
+
+Course management:
+
+- Create course.
+- Edit course.
+- Delete course.
+- Manage categories.
+- Manage chapters.
+- Manage lessons.
+
+User management:
+
+- View users.
+- Search users.
+- Filter users.
+- Change permitted user roles.
+- View student progress.
+
+Project management:
+
+- Create projects.
+- Edit projects.
+- Delete projects.
+
+Add tables, forms, confirmation dialogs, validation, loading states and success/error notifications.
+
+All changes must persist in the database.
+
+Protect admin APIs with role-based access control.
+
+## **Prompt 14 — Coding workspace**
+
+Build a standalone coding workspace.
+
+URL: /workspace/[id]
+
+Create a browser-based coding environment.
+
+Features:
+
+- Monaco editor.
+- Language selector.
+- Python and SQL support.
+- File explorer.
+- Code execution.
+- Run and Reset buttons.
+- Output console.
+- Error panel.
+- Exercise instructions.
+- Test cases.
+- Save code.
+- Load saved code.
+- Workspace history.
+
+Use Pyodide for Python and SQL.js for SQL.
+
+Allow users to work on practical exercises and projects.
+
+Save workspace data for authenticated users.
+
+Make the editor responsive and keyboard-friendly.
+
+Do not use a fake editor screenshot. Implement actual editing and execution.
+
+## **Prompt 15 — Profile and settings**
+
+Build the user profile and account settings pages.
+
+URLs:
+
+- /profile
+- /settings
+- /achievements
+- /my-learning
+
+Profile:
+
+- Profile image.
+- Name.
+- Biography.
+- Learning interests.
+- Enrolled courses.
+- Completed courses.
+- Learning statistics.
+- Certificates.
+- Achievements.
+
+Settings:
+
+- Edit personal information.
+- Change password.
+- Notification preferences.
+- Light/dark mode.
+- Account preferences.
+
+My Learning:
+
+- In-progress courses.
+- Completed courses.
+- Saved courses.
+- Learning paths.
+- Progress indicators.
+- Continue Learning buttons.
+
+Achievements:
+
+- Earned badges.
+- Learning milestones.
+- Course completion awards.
+- Learning streak milestones.
+
+All information must be connected to the authenticated user's database records.
+
+## **Prompt 16 — Resources and content library**
+
+Build a Resources section.
+
+URL: /resources
+
+Include:
+
+- Articles.
+- Tutorials.
+- Webinars.
+- Coding cheat sheets.
+- Documentation.
+- Learning guides.
+- Educational videos.
+
+Create category filters, search, content cards and individual resource detail pages.
+
+Allow users to bookmark resources.
+
+Use original sample educational content.
+
+Connect resources with relevant courses and learning tracks.
+
+# **5. How all pages should connect**
+
+This is extremely important. A website can have 20 beautiful pages and still fail as a hackathon project if the pages do not communicate with each other.
+
+Here is the main application flow:
+
+**HOME PAGE**
+
+Discover courses and learning paths
+
+**COURSES**
+
+Browse and search
+
+**TRACKS**
+
+Career and skills
+
+**COURSE DETAILS**
+
+Enroll and start learning
+
+**INTERACTIVE LEARNING PLAYER**
+
+Read lessons → Write code → Run → Submit
+
+**PROGRESS TRACKING**
+
+Save lesson and course completion
+
+**Dashboard**
+
+**Projects**
+
+**Certificates**
+
+# **6. Recommended project architecture**
+
+Since your learning path already includes Python and FastAPI, I recommend using FastAPI for the backend rather than introducing an entirely different backend framework.&#x20;
+
+**Frontend — Next.js**
+
+Pages, components, forms, editor, dashboards
+
+`frontend/`
+
+app/ · components/ · hooks/ · services/ · types/
+
+REST API
+
+**Backend — FastAPI**
+
+`backend/`
+
+routers/ · models/ · schemas/ · services/ · dependencies/ · core/
+
+**PostgreSQL**
+
+Users · Courses · Lessons · Enrollments · Progress · Projects · Certificates
+
+# **7. What to prioritize for your hackathon**
+
+Don't attempt to complete every advanced feature before the presentation. Build the core experience first.
+
+| Priority | Feature                   | Importance |
+| -------- | ------------------------- | ---------- |
+| 1        | Homepage and navigation   | High       |
+| 2        | Course catalog and search | High       |
+| 3        | Authentication            | High       |
+| 4        | Course enrollment         | High       |
+| 5        | Interactive coding lesson | Critical   |
+| 6        | Student dashboard         | Critical   |
+| 7        | Progress tracking         | Critical   |
+| 8        | AI Tutor                  | High       |
+| 9        | Projects                  | Medium     |
+| 10       | Certifications            | Medium     |
+| 11       | Admin dashboard           | Medium     |
+
+
+
+My recommendation
+
+&#x20;Your strongest hackathon demonstration would be:
+
+
+
+1. A student signs up.
+2. Selects Python as a learning goal.
+3. Gets recommended a Python course.
+4. Enrolls in the course.
+5. Opens an interactive lesson.
+6. Writes and runs Python code.
+7. Passes an exercise.
+8. Sees their progress update on the dashboard.
+9. Asks the AI Tutor to explain a concept.
+
+That demonstrates a complete product rather than just a frontend clone.
+
+# **8. One important question before we start**
+
+Which AI development platform are you going to use to build this project?
+
+**1. Which coding platform?**
+
+Cursor
+
+Claude Code
+
+Replit
+
+Lovable
+
+Bolt.new
+
+VS Code + GitHub Copilot
+
+Other
+
+**2. How much time do you have?**
+
+24 hours
+
+2 days
+
+3 days
+
+1 week
+
+More than a week
+
+**3. What is your target?**
+
+Full working application
+
+Hackathon-ready MVP
+
+Frontend first, backend later
+
+Submit
+
+Based on your answers, the next step is to create a platform-specific implementation prompt that builds the application in the correct order, with working frontend, FastAPI backend, database and interactive coding environment.
