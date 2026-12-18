@@ -108,8 +108,18 @@ export function formatFriendlyError(
   const raw = error instanceof Error ? error.message : typeof error === 'string' ? error : '';
   if (!raw) return fallback;
   const lower = raw.toLowerCase();
+  if (lower.includes('auth/unauthorized-domain')) {
+    const host = typeof window !== 'undefined' ? window.location.hostname : '';
+    return `This domain${host ? ` (${host})` : ''} is not authorized in Firebase Authentication yet. Add it under Firebase Console → Authentication → Settings → Authorized domains, or sign in with Email & Password below.`;
+  }
+  if (lower.includes('auth/popup-blocked')) {
+    return 'Sign-in popup was blocked by your browser. Allow popups for this site and try again, or sign in with Email & Password below.';
+  }
+  if (lower.includes('auth/cancelled-popup-request')) {
+    return 'A sign-in popup is already open. Please complete or close it and try again.';
+  }
   if (lower.includes('auth/operation-not-allowed')) {
-    return 'This sign-in provider is not enabled yet in Firebase Authentication. Use Google/Email or enable GitHub in Firebase Console.';
+    return 'This sign-in provider is not enabled yet in Firebase Authentication. Enable it in Firebase Console → Authentication → Sign-in method.';
   }
   if (lower.includes('auth/account-exists-with-different-credential')) {
     return 'An account already exists with this email using another sign-in method (such as Google or Email).';

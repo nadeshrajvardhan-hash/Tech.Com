@@ -135,8 +135,8 @@ async function tryAnthropicChatbot(
         const errText = await resp.text().catch(() => '');
         console.warn(`[Chatbot] Claude (${model}) HTTP ${resp.status}: ${errText.slice(0, 180)}`);
         if (resp.status === 400 || resp.status === 401 || resp.status === 402 || resp.status === 403) {
-          // Billing/credit/auth issue applies across models on this key; pause briefly before retrying
-          anthropicCooldownUntil = Date.now() + 120_000;
+          // Billing/credit/auth issue applies across models on this key; pause before retrying
+          anthropicCooldownUntil = Date.now() + 600_000;
           break;
         }
       }
@@ -166,8 +166,8 @@ async function tryGeminiChatbotFailover(
     : userMessage;
 
   const models: Array<{ model: string; thinkingLevel: 'minimal' | 'low'; timeoutMs: number; rank: number }> = [
-    { model: 'gemini-3.5-flash-lite', thinkingLevel: 'minimal', timeoutMs: 13_000, rank: 0 },
-    { model: 'gemini-4-hydrogen', thinkingLevel: 'low', timeoutMs: 12_000, rank: 1 },
+    { model: 'gemini-3.5-flash-lite', thinkingLevel: 'minimal', timeoutMs: 9_500, rank: 0 },
+    { model: 'gemini-4-hydrogen', thinkingLevel: 'low', timeoutMs: 11_000, rank: 1 },
   ];
 
   const now = Date.now();

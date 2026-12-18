@@ -6,11 +6,11 @@ import {
   BookOpen,
   CheckCircle2,
   Clock,
-  CreditCard,
   Edit3,
   Flame,
   LayoutDashboard,
   Lock,
+  Mail,
   Play,
   Save,
   Target,
@@ -979,7 +979,7 @@ export function SettingsPage() {
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-lg bg-crimson-50 dark:bg-crimson-950/60 text-[#B91C1C] dark:text-[#F87171] flex items-center justify-center">
-              <CreditCard className="w-5 h-5" />
+              <Mail className="w-5 h-5" />
             </div>
             <div>
               <h2 className="font-display text-lg font-bold text-black dark:text-white">

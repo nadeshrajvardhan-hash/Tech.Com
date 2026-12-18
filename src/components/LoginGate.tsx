@@ -2,6 +2,7 @@ import { useState } from 'react';
 import {
   Check,
   Copy,
+  ExternalLink,
   Github,
   LifeBuoy,
   Lock,
@@ -10,6 +11,7 @@ import {
   User,
   X,
 } from 'lucide-react';
+import firebaseConfig from '../../firebase-applet-config.json';
 import { useApp } from '../context/AppContext';
 import { ThemeModeSwitch } from './ThemeModeSwitch';
 
@@ -23,6 +25,7 @@ export function LoginGate({ initialMode = 'login' }: { initialMode?: 'login' | '
     signInWithEmailAccount,
     sendPasswordResetLink,
     showToast,
+    toast,
   } = useApp();
 
   const [tab, setTab] = useState<'login' | 'signup'>(initialMode);
@@ -31,8 +34,20 @@ export function LoginGate({ initialMode = 'login' }: { initialMode?: 'login' | '
   const [password, setPassword] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [infoMsg, setInfoMsg] = useState<string | null>(null);
   const [supportOpen, setSupportOpen] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [copiedDomain, setCopiedDomain] = useState(false);
+
+  const currentHost = typeof window !== 'undefined' ? window.location.hostname : '';
+  const isDomainAuthError = Boolean(
+    errorMsg && errorMsg.toLowerCase().includes('authorized domains')
+  );
+  const isProviderDisabledError = Boolean(
+    errorMsg && errorMsg.toLowerCase().includes('not enabled yet in firebase authentication')
+  );
+  const firebaseAuthSettingsUrl = `https://console.firebase.google.com/project/${firebaseConfig.projectId}/authentication/settings`;
+  const firebaseAuthProvidersUrl = `https://console.firebase.google.com/project/${firebaseConfig.projectId}/authentication/providers`;
 
   const handleCopyEmail = async () => {
     try {
@@ -45,11 +60,25 @@ export function LoginGate({ initialMode = 'login' }: { initialMode?: 'login' | '
     }
   };
 
+  const handleCopyDomain = async () => {
+    if (!currentHost) return;
+    try {
+      await navigator.clipboard.writeText(currentHost);
+      setCopiedDomain(true);
+      showToast(`Copied ${currentHost}`, 'success');
+      window.setTimeout(() => setCopiedDomain(false), 2000);
+    } catch {
+      showToast(`Domain: ${currentHost}`, 'info');
+    }
+  };
+
   const handleGoogle = async () => {
     setErrorMsg(null);
+    setInfoMsg(null);
     setSubmitting(true);
     try {
-      await signIn();
+      const err = await signIn();
+      if (err) setErrorMsg(err);
     } finally {
       setSubmitting(false);
     }
@@ -57,6 +86,7 @@ export function LoginGate({ initialMode = 'login' }: { initialMode?: 'login' | '
 
   const handleGithub = async () => {
     setErrorMsg(null);
+    setInfoMsg(null);
     setSubmitting(true);
     try {
       const err = await signInWithGithubAccount();
@@ -69,6 +99,7 @@ export function LoginGate({ initialMode = 'login' }: { initialMode?: 'login' | '
   const handleEmailSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg(null);
+    setInfoMsg(null);
 
     if (tab === 'signup' && !fullName.trim()) {
       setErrorMsg('Please enter your full name.');
@@ -97,6 +128,7 @@ export function LoginGate({ initialMode = 'login' }: { initialMode?: 'login' | '
 
   const handleForgotPassword = async () => {
     setErrorMsg(null);
+    setInfoMsg(null);
     if (!email.trim()) {
       setErrorMsg('Enter your email address first to receive a password reset link.');
       return;
@@ -104,7 +136,11 @@ export function LoginGate({ initialMode = 'login' }: { initialMode?: 'login' | '
     setSubmitting(true);
     try {
       const err = await sendPasswordResetLink(email.trim());
-      if (err) setErrorMsg(err);
+      if (err) {
+        setErrorMsg(err);
+      } else {
+        setInfoMsg(`Password reset email sent to ${email.trim()}. Check your inbox.`);
+      }
     } finally {
       setSubmitting(false);
     }
@@ -145,6 +181,7 @@ export function LoginGate({ initialMode = 'login' }: { initialMode?: 'login' | '
                 onClick={() => {
                   setTab('login');
                   setErrorMsg(null);
+                  setInfoMsg(null);
                 }}
                 className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-colors ${
                   tab === 'login'
@@ -159,6 +196,7 @@ export function LoginGate({ initialMode = 'login' }: { initialMode?: 'login' | '
                 onClick={() => {
                   setTab('signup');
                   setErrorMsg(null);
+                  setInfoMsg(null);
                 }}
                 className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-colors ${
                   tab === 'signup'
@@ -213,8 +251,52 @@ export function LoginGate({ initialMode = 'login' }: { initialMode?: 'login' | '
           </div>
 
           {errorMsg && (
-            <div className="p-3 rounded-lg bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-xs text-rose-700 dark:text-rose-300">
-              {errorMsg}
+            <div className="p-3 rounded-lg bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-xs text-rose-700 dark:text-rose-300 space-y-2">
+              <p>{errorMsg}</p>
+              {isDomainAuthError && currentHost && (
+                <div className="pt-2 border-t border-rose-200/80 dark:border-rose-800/80 flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={handleCopyDomain}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-white dark:bg-neutral-900 border border-rose-300 dark:border-rose-700 text-[11px] font-mono text-black dark:text-white hover:bg-neutral-50"
+                  >
+                    {copiedDomain ? (
+                      <Check className="w-3 h-3 text-emerald-600" />
+                    ) : (
+                      <Copy className="w-3 h-3" />
+                    )}
+                    {copiedDomain ? 'Domain Copied' : `Copy: ${currentHost}`}
+                  </button>
+                  <a
+                    href={firebaseAuthSettingsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#B91C1C] text-white text-[11px] font-semibold hover:bg-[#991B1B]"
+                  >
+                    Open Authorized Domains
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                </div>
+              )}
+              {isProviderDisabledError && (
+                <div className="pt-2 border-t border-rose-200/80 dark:border-rose-800/80 flex flex-wrap items-center gap-2">
+                  <a
+                    href={firebaseAuthProvidersUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#B91C1C] text-white text-[11px] font-semibold hover:bg-[#991B1B]"
+                  >
+                    Open Sign-in Providers in Firebase
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                </div>
+              )}
+            </div>
+          )}
+
+          {infoMsg && (
+            <div className="p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-xs text-emerald-800 dark:text-emerald-300">
+              {infoMsg}
             </div>
           )}
 
@@ -356,6 +438,22 @@ export function LoginGate({ initialMode = 'login' }: { initialMode?: 'login' | '
               </a>
             </div>
           </div>
+        </div>
+      )}
+
+      {/* Toast Notification on Auth Screen */}
+      {toast && (
+        <div
+          role="status"
+          className={`fixed bottom-5 right-5 z-50 px-4 py-3 rounded-lg border text-sm font-medium shadow-lg ${
+            toast.type === 'error'
+              ? 'bg-[#7F1D1D] text-white border-[#DC2626]'
+              : toast.type === 'success'
+              ? 'bg-[#991B1B] text-white border-[#DC2626]'
+              : 'bg-black text-white border-neutral-700'
+          }`}
+        >
+          {toast.message}
         </div>
       )}
     </div>

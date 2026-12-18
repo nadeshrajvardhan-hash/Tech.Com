@@ -106,7 +106,7 @@ interface AppContextValue {
   billingReceipts: BillingReceipt[];
   recordBillingReceipt: (receipt: BillingReceipt) => void;
   awardPracticeXp: (xp: number, minutes: number, label?: string) => Promise<void>;
-  signIn: () => Promise<void>;
+  signIn: () => Promise<string | null>;
   signInWithGithubAccount: () => Promise<string | null>;
   signUpWithEmailAccount: (displayName: string, email: string, password: string) => Promise<string | null>;
   signInWithEmailAccount: (email: string, password: string) => Promise<string | null>;
@@ -747,14 +747,17 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setJustSignedIn(false);
   }, []);
 
-  const signIn = useCallback(async () => {
+  const signIn = useCallback(async (): Promise<string | null> => {
     try {
       setJustSignedIn(true);
       await signInWithGoogle();
       showToast('Signed in successfully.', 'success');
+      return null;
     } catch (err: unknown) {
       setJustSignedIn(false);
-      showToast(formatFriendlyError(err, 'Sign-in cancelled.'), 'error');
+      const msg = formatFriendlyError(err, 'Sign-in cancelled.');
+      showToast(msg, 'error');
+      return msg;
     }
   }, [showToast]);
 
